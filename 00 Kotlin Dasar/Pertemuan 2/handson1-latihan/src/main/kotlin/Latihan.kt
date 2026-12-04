@@ -1,45 +1,41 @@
+
 // Hands-on 1: Class & Inheritance
-// Tugas: Buat hierarki class kendaraan menggunakan open class, primary constructor,
-// dan override fungsi. Vehicle adalah base class, Car dan Motorcycle adalah turunannya.
 
-// TODO 1: Jadikan class ini "open" agar bisa diturunkan (inherited).
-// Primary constructor sudah punya property name (val) dan maxSpeed (val, dalam km/h).
-class Vehicle(val name: String, val maxSpeed: Int) {
+// TODO 1: Menggunakan open agar class bisa diwariskan
+open class Vehicle(val name: String, val maxSpeed: Int) {
 
-    // TODO 2: Jadikan fungsi ini "open" agar bisa di-override oleh subclass.
-    fun describe(): String {
+    // TODO 2: Menggunakan open agar fungsi bisa di-override
+    open fun describe(): String {
         return "$name dapat melaju hingga $maxSpeed km/h"
     }
 }
 
-// TODO 3: Buat class Car sebagai turunan dari Vehicle.
-// Constructor Car menerima name dan jumlah pintu (numberOfDoors: Int),
-// lalu meneruskan (name, maxSpeed = 180) ke constructor Vehicle.
-// Override describe() untuk menambahkan info jumlah pintu, contoh:
-// "Toyota dapat melaju hingga 180 km/h dan punya 4 pintu"
+// TODO 3: Class Car merupakan turunan dari Vehicle
+class Car(name: String, val numberOfDoors: Int) : Vehicle(name, 180) {
 
-// class Car(name: String, val numberOfDoors: Int) : Vehicle(...) {
-//     override fun describe(): String { ... }
-// }
+    override fun describe(): String {
+        return "${super.describe()} dan punya $numberOfDoors pintu"
+    }
+}
 
-// TODO 4: Buat class Motorcycle sebagai turunan dari Vehicle.
-// Constructor Motorcycle menerima name dan hasSidecar: Boolean,
-// lalu meneruskan (name, maxSpeed = 220) ke constructor Vehicle.
-// Override describe() untuk menambahkan info sidecar, contoh:
-// "Ninja dapat melaju hingga 220 km/h (dengan sidecar)"
-// atau "Ninja dapat melaju hingga 220 km/h (tanpa sidecar)"
+// TODO 4: Class Motorcycle merupakan turunan dari Vehicle
+class Motorcycle(name: String, val hasSidecar: Boolean) : Vehicle(name, 220) {
 
-// class Motorcycle(name: String, val hasSidecar: Boolean) : Vehicle(...) {
-//     override fun describe(): String { ... }
-// }
+    override fun describe(): String {
+        val sidecarInfo = if (hasSidecar) "dengan sidecar" else "tanpa sidecar"
+        return "${super.describe()} ($sidecarInfo)"
+    }
+}
 
 fun main() {
     val vehicles = listOf<Vehicle>(
-        // TODO 5: Buat 1 instance Car dan 1 instance Motorcycle, masukkan ke list ini.
-        // Contoh: Car("Toyota", numberOfDoors = 4), Motorcycle("Ninja", hasSidecar = false)
+        // TODO 5: Membuat objek kendaraan
+        Car("Toyota", numberOfDoors = 4),
+        Motorcycle("Ninja", hasSidecar = false)
     )
 
-    // Polymorphism: setiap elemen dipanggil lewat interface Vehicle,
-    // tapi describe() yang jalan adalah versi milik subclass masing-masing.
-    vehicles.forEach { println(it.describe()) }
+    // Polymorphism
+    vehicles.forEach {
+        println(it.describe())
+    }
 }
