@@ -17,10 +17,17 @@ class UserRepository {
     suspend fun getUsers(): List<RemoteUser> = fetchUsers()
 }
 
-sealed class UiState {
-    data object Loading : UiState()
-    data class Success(val users: List<RemoteUser>) : UiState()
-    data class Error(val message: String) : UiState()
+// Mengubah sealed class menjadi sealed interface
+sealed interface UiState {
+    data object Loading : UiState
+
+    data class Success(
+        val users: List<RemoteUser>
+    ) : UiState
+
+    data class Error(
+        val message: String
+    ) : UiState
 }
 
 class UserListStateHolder(
@@ -55,9 +62,10 @@ fun Handson2Screen() {
         modifier = Modifier.padding(16.dp)
     ) {
         Text("Hands-on 2: Repository Pattern & Loading State")
+
         Text(
-            "Lengkapi TODO di UserListStateHolder.load(), " +
-                    "lalu lihat Solusi 2 untuk contoh penggunaannya di Compose."
+            "Menggunakan UiState dengan sealed interface untuk " +
+                    "mengelola kondisi Loading, Success, dan Error."
         )
     }
 }
