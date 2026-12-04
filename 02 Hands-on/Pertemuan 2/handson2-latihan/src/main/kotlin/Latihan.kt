@@ -3,26 +3,24 @@ import kotlinx.coroutines.flow.*
 import kotlin.random.Random
 
 // Hands-on 2: Flow dengan Operators
-// Tugas: Buat Flow yang mensimulasikan sensor suhu, filter suhu di atas 30°C,
-// dan tampilkan warning dengan format yang bagus.
+// Simulasi sensor suhu
 
 fun temperatureSensor(): Flow<Int> = flow {
     repeat(10) {
         delay(500)
-        val temp = Random.nextInt(20, 40) // Random 20-39°C
+        val temp = Random.nextInt(20, 40)
         emit(temp)
     }
 }
 
 fun main() = runBlocking {
-    // TODO: Gunakan operator flow untuk:
-    // 1. Filter suhu > 30°C saja
-    // 2. Transform (map) menjadi string warning, contoh:
-    //    "⚠️ WARNING: Suhu tinggi terdeteksi: 35°C"
-    // 3. Tampilkan setiap warning dengan collect
 
     temperatureSensor()
-        // .filter { ... }
-        // .map { ... }
-        // .collect { ... }
+        .filter { suhu -> suhu > 30 }
+        .map { suhu ->
+            "⚠️ WARNING: Suhu tinggi terdeteksi: ${suhu}°C"
+        }
+        .collect { warning ->
+            println(warning)
+        }
 }

@@ -24,8 +24,12 @@ fun main() = runBlocking {
     val profile = async { fetchUserProfile("1") }
     val posts = async { fetchUserPosts("1") }
 
-    println(profile.await())
-    println(posts.await())
+    val hasilProfile = profile.await()
+    val hasilPosts = posts.await()
+
+    println("Hasil gabungan:")
+    println(hasilProfile)
+    println(hasilPosts)
 
     val parallelEnd = System.currentTimeMillis()
     println("Waktu paralel: ${parallelEnd - parallelStart}ms")
