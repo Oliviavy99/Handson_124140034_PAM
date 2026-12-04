@@ -1,3 +1,4 @@
+
 // Hands-on 1: Transformasi Collection
 // Tugas: Dari daftar produk, tampilkan NAMA produk yang harganya di atas
 // sebuah threshold, terurut dari yang termurah ke termahal.
@@ -6,11 +7,10 @@
 data class Product(val nama: String, val harga: Int, val stok: Int)
 
 fun produkDiAtasHarga(produk: List<Product>, minHarga: Int): List<String> {
-    // TODO 1: Saring (filter) produk yang harga-nya > minHarga
-    // TODO 2: Urutkan (sortedBy) hasil saringan dari harga termurah
-    // TODO 3: Ubah (map) menjadi List<String> berisi nama produk saja
-
-    return emptyList()
+    return produk
+        .filter { it.harga > minHarga }
+        .sortedBy { it.harga }
+        .map { it.nama }
 }
 
 fun main() {
